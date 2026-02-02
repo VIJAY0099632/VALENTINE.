@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Be My Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 80px;
+      color: white;
+      font-size: 36px;
+      text-shadow: 2px 2px #ff2e63;
+    }
+
+    #msg {
+      margin-top: 15px;
+      color: white;
+      font-size: 22px;
+      min-height: 35px;
+      padding: 0 20px;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 22px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yes {
+      background: #ff0055;
+      color: white;
+      box-shadow: 0 0 20px #ff0055;
+    }
+
+    #no {
+      background: #444;
+      color: white;
+      position: absolute;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      font-size: 22px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? 💘</h1>
+<div id="msg">Be honest with your heart 😌</div>
+
+<br><br>
+<button id="yes" onclick="yesClick()">YES 💖</button>
+<button id="no" onclick="noClick()">NO 😐</button>
+
+<script>
+  let count = 0;
+
+  const texts = [
+    "Are you sure you don’t want me? 🥺",
+    "Think again… I’m right here 💔",
+    "I’ll always care for you 💞",
+    "I promise I’ll make you smile 😊",
+    "Why are you breaking my heart? 😭",
+    "Life would be better with us together 💑",
+    "You know you want to say YES 😏",
+    "Still clicking NO? I admire your courage 😂",
+    "This is getting serious now 😌",
+    "Last chance… don’t regret it 💘"
+  ];
+
+  function noClick() {
+    document.getElementById("msg").innerText =
+      texts[Math.min(count, texts.length - 1)];
+
+    const noBtn = document.getElementById("no");
+    noBtn.style.left = Math.random() * 75 + "vw";
+    noBtn.style.top = Math.random() * 75 + "vh";
+
+    count++;
+  }
+
+  function yesClick() {
+    document.body.innerHTML = `
+      <h1 style="margin-top:150px;color:white;">
+        🎉 YAYYY!!! 🎉<br>
+        You said YES 💕
+      </h1>
+      <h2 style="color:white;">Let’s celebrate 🥳</h2>
+    `;
+    startConfetti();
+  }
+
+  function startConfetti() {
+    const emojis = ["🎉","🎊","💖","✨","🥳","🎈"];
+    for (let i = 0; i < 120; i++) {
+      const conf = document.createElement("div");
+      conf.className = "confetti";
+      conf.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      conf.style.left = Math.random() * 100 + "vw";
+      conf.style.animationDuration = Math.random() * 3 + 2 + "s";
+      document.body.appendChild(conf);
+
+      setTimeout(() => conf.remove(), 5000);
+    }
+  }
+</script>
+
+</body>
+</html>
